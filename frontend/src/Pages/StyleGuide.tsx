@@ -16,7 +16,6 @@ import {
   itemImageUrl,
   renderTooltip,
   shipImageUrl,
-  toolTipContainer,
 } from "aa-geuthur-react";
 import type { BaseColumnDef } from "aa-geuthur-react";
 import { Badge, Button, Card } from "react-bootstrap";
@@ -111,7 +110,6 @@ function StyleGuide() {
               "Tooltip utility preview",
               <button className="btn btn-sm btn-outline-light" type="button">Tooltip</button>,
             )}
-            {toolTipContainer("Static tooltip content")}
           </Card.Body>
         </Card>
       </section>
