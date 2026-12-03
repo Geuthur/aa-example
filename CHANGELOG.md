@@ -139,6 +139,7 @@ Section Order:
 
 ### Changed
 
+- Frontend: aa-geuthur-react 2.0.0
 - Style guide: no `toolTipContainer` example, aa-geuthur-react drops the helper (no app used it)
 
 ## [1.0.1] - 2026-10-18
