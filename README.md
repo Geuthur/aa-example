@@ -68,7 +68,7 @@ The script stays in `scripts/` after the run, so it can be repeated on a fresh c
 - **Modern React SPA Frontend**:
   - React 19, TypeScript, and Vite build pipeline
   - AllianceAuth CSS styling, shared design tokens, and responsive layouts
-  - Lucide icons (`lucide-react`) and status indicators (`LiveStatusIndicator`, `SecurityBadge`)
+  - Lucide icons (`lucide-react`) and status indicators (`LiveStatusIndicator`)
   - TanStack Query (`@tanstack/react-query`) for cached state management & TanStack Table (`@tanstack/react-table`) for sortable, searchable data tables
   - Full internationalization (`i18next` / `react-i18next`) with translations for 12 languages
   - Type-safe API communication using `openapi-fetch` and auto-generated TypeScript schemas
