@@ -49,6 +49,8 @@ Section Order:
 
 ### Fixed
 
+- [FIX] Permission test (`tests/test_permissions.py`) also checks Alliance Auth `permissions_required`, `has_perms` and every entry of a list or tuple passed to them or to `permission_required`; before, only a single string as first argument was found
+
 - [FIX] Discord webhook: a `ValueError` or `TypeError` of `dhooks_lite` (e.g. content over 2000 characters) is no longer retried, because it is raised before any request is sent; `RequestException` and a rejected response are still retried
 
 - [FIX] Discord webhook: a `ValueError` or `TypeError` of `dhooks_lite` (e.g. content over 2000 characters) is caught like a `RequestException`, so it no longer fails the Celery task with the webhook URL in the task arguments
