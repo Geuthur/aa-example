@@ -141,6 +141,7 @@ Section Order:
 
 - Frontend: aa-geuthur-react 2.0.0
 - Style guide: no `toolTipContainer` example, aa-geuthur-react drops the helper (no app used it)
+- CI: non-blocking job "AA Migration" upgrades a MariaDB database from Alliance Auth 5 to Alliance Auth 6 and checks that the data is kept (`.github/scripts/aa6-migration-check.sh`, app-specific `aa6_migration_check.py`)
 
 ## [1.0.1] - 2026-10-18
 
