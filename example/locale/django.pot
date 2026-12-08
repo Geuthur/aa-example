@@ -7,7 +7,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: AA Example\n"
-"Report-Msgid-Bugs-To: https://weblate.geuthur.de/projects/alliance-auth/aa-example/\n"
+"Report-Msgid-Bugs-To: https://weblate.geuthur.de/projects/allianceauth/aa-example/\n"
 "POT-Creation-Date: 2026-10-18 21:43+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
