@@ -49,7 +49,7 @@ Section Order:
 
 ### Fixed
 
-- [FIX] Log entries show the calling module again (e.g. `example.tasks:45`) instead of `example.providers` for every message: `AppLogger` logs through a child logger of the app logger per module
+- [FIX] Log entries show the calling module again (e.g. `example.tasks:45`) instead of `example.providers` for every message: `AppLogger` names each entry after the module it comes from
 
 - [FIX] Permission test (`tests/test_permissions.py`) also checks Alliance Auth `permissions_required`, `has_perms` and every entry of a list or tuple passed to them or to `permission_required`; before, only a single string as first argument was found
 

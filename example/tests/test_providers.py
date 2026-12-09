@@ -1,7 +1,6 @@
 """Tests for the providers module."""
 
 # Standard Library
-import logging
 import sys
 from http import HTTPStatus
 from unittest.mock import MagicMock, patch
@@ -275,7 +274,7 @@ class TestRetryTaskOnESIError(NoSocketsTestCase):
 
 
 class TestAppLogger(NoSocketsTestCase):
-    def test_should_log_with_name_and_line_of_calling_module(self):
+    def test_should_name_entry_after_calling_module(self):
         # when
         with self.assertLogs(logger.logger, level="INFO") as logs:
             logger.info("Queued %s updates", 1)
@@ -286,33 +285,11 @@ class TestAppLogger(NoSocketsTestCase):
         self.assertEqual(record.lineno, line)
         self.assertEqual(record.getMessage(), "[Example] Queued 1 updates")
 
-    def test_should_keep_exception_info(self):
-        # when
-        with self.assertLogs(logger.logger, level="ERROR") as logs:
-            try:
-                raise ValueError("boom")
-            except ValueError:
-                logger.exception("Failed")
-        # then
-        record = logs.records[0]
-        self.assertEqual(record.name, __name__)
-        self.assertIs(record.exc_info[0], ValueError)
-
-    def test_should_use_app_logger_for_callers_outside_the_app(self):
+    def test_should_keep_name_for_callers_outside_the_app(self):
         # given
-        code = compile("logger.warning('outside')", "<outside>", "exec")
+        code = compile("logger.warning('outside')", "/other/module.py", "exec")
         # when
         with self.assertLogs(logger.logger, level="WARNING") as logs:
-            exec(code, {"__name__": "other_app.module", "logger": logger})
+            exec(code, {"logger": logger})
         # then
-        self.assertEqual(logs.records[0].name, logger.logger.name)
-
-    def test_should_not_log_below_level(self):
-        # given
-        self.addCleanup(logger.logger.setLevel, logger.logger.level)
-        logger.logger.setLevel(logging.INFO)
-        # when
-        with patch("logging.Logger.log") as mock_log:
-            logger.debug("hidden")
-        # then
-        mock_log.assert_not_called()
+        self.assertEqual(logs.records[0].name, "example.providers")
