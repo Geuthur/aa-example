@@ -24,10 +24,10 @@ from evesde_factory.allianceauth import EveCharacterFactory, UserFactory
 from evesde_factory.utils import add_character_to_user
 
 # Django
-from django.contrib.auth.models import Permission
 from django.contrib.contenttypes.models import ContentType
 
 # Alliance Auth
+from allianceauth.authentication.models import Permission
 from allianceauth.tests.auth_utils import AuthUtils
 
 # AA Demo
