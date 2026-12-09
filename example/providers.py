@@ -3,6 +3,7 @@
 # Standard Library
 import logging
 import random
+import sys
 from contextlib import contextmanager
 from http import HTTPStatus
 from pathlib import Path
@@ -90,8 +91,41 @@ class AppLogger(logging.LoggerAdapter):
         """
         return f"[{self.prefix}] {msg}", kwargs
 
+    def log(self, level, msg, *args, **kwargs):
+        """
+        Logs the message under the name of the module that made the call.
 
-logger = AppLogger(my_logger=get_extension_logger(__name__), prefix=__title__)
+        All modules share this one adapter, so without this every entry would
+        carry the name of the adapter's logger. A module of the app gets a child
+        logger, e.g. `extensions.example.tasks` shown as `example.tasks`, which
+        inherits its level from the app logger and propagates to it.
+
+        :param level: Log level
+        :type level: int
+        :param msg: Original log message
+        :type msg: str
+        """
+        if not self.isEnabledFor(level):
+            return
+        target = self.logger
+        frame = sys._getframe(1)
+        # Skip the frames of `LoggerAdapter.info()`, `.debug()` and so on.
+        while frame is not None and frame.f_code.co_filename == logging.__file__:
+            frame = frame.f_back
+        module = frame.f_globals.get("__name__", "") if frame is not None else ""
+        if module.startswith(f"{self.logger.name}."):
+            target = logging.getLogger(f"extensions.{module}")
+            target.name = module
+        msg, kwargs = self.process(msg, kwargs)
+        # Point file and line number at the caller instead of this method.
+        kwargs["stacklevel"] = kwargs.get("stacklevel", 1) + 1
+        target.log(level, msg, *args, **kwargs)
+
+
+logger = AppLogger(
+    my_logger=get_extension_logger(__name__.split(".", maxsplit=1)[0]),
+    prefix=__title__,
+)
 
 
 def is_retryable_esi_error(exc: Exception) -> bool:
