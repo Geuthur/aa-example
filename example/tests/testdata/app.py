@@ -1,16 +1,17 @@
 # Third Party
 import factory
 
-# AA EVE SDE Factory
-from evesde_factory.allianceauth import EveCharacterFactory, UserFactory
-from evesde_factory.utils import add_character_to_user
-
 # Django
 from django.contrib.contenttypes.models import ContentType
 
 # Alliance Auth
 from allianceauth.authentication.models import Permission
 from allianceauth.tests.auth_utils import AuthUtils
+
+# Alliance Auth (External Libs)
+# AA EVE SDE Factory
+from evesde_factory.allianceauth import EveCharacterFactory, UserFactory
+from evesde_factory.utils import add_character_to_user
 
 # AA Example
 from example import __app_name__

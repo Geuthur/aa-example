@@ -1,4 +1,4 @@
-# Third Party
+# Alliance Auth (External Libs)
 from evesde_factory.allianceauth import EveCharacterFactory
 
 # AA Example

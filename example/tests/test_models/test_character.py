@@ -1,8 +1,8 @@
-# Third Party
-from evesde_factory.allianceauth import EveCharacterFactory
-
 # Alliance Auth
 from esi.errors import TokenError
+
+# Alliance Auth (External Libs)
+from evesde_factory.allianceauth import EveCharacterFactory
 
 # AA Example
 from example.models.helpers.update_manager import CharacterUpdateSection, UpdateStatus
