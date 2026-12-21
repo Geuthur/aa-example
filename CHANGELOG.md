@@ -87,7 +87,7 @@ Section Order:
 
 ### Changed
 
-- [CHANGE] Ruff replaces flake8, isort, black, pyupgrade, yesqa, black-disable-checker, pygrep-hooks and the pre-commit hooks `check-ast`, `debug-statements` and `check-builtin-literals`; `.flake8` and `.isort.cfg` move to `[tool.ruff]` in `pyproject.toml`
+- [CHANGE] Ruff replaces flake8, isort, black, pyupgrade, yesqa, black-disable-checker, pygrep-hooks and the pre-commit hooks `check-ast`, `debug-statements` and `check-builtin-literals`; `.flake8` and `.isort.cfg` move to `[tool.ruff]` in `pyproject.toml`; pylint runs on all CPU cores (`--jobs=0`)
 - [CHANGE] Test factories import `Permission` from `allianceauth.authentication.models` instead of `django.contrib.auth.models`
 - Requires Alliance Auth 5.5 or newer and django-eveonline-sde 2.0 or newer
 - [CHANGE] Node 26 in CI and pre-commit, npm packages updated (jsdom 31, jest-dom 8); stylelint 17, i18next 26, react-i18next 17 and TypeScript 5.9 stay.

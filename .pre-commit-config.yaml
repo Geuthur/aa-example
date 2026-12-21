@@ -221,6 +221,7 @@ repos:
         description: Check for errors and code smells in Python code.
         args:
           - --py-version=3.12  # Minimum required Python version for AA. Update as needed.
+          - --jobs=0  # Use all CPU cores
 
   - repo: https://github.com/python-jsonschema/check-jsonschema
     rev: 0.40.0
