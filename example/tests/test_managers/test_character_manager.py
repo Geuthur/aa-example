@@ -6,7 +6,6 @@ from unittest.mock import patch
 # Third Party
 import pook
 from aiopenapi3 import RequestError
-from evesde_factory.allianceauth import EveCharacterFactory
 
 # Alliance Auth
 from esi.exceptions import (
@@ -14,6 +13,9 @@ from esi.exceptions import (
     ESIErrorLimitException,
     HTTPServerError,
 )
+
+# Alliance Auth (External Libs)
+from evesde_factory.allianceauth import EveCharacterFactory
 
 # AA Example
 from example.models.character import CharacterOwner, CharacterUpdateStatus
